@@ -1,0 +1,16 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - bot_data:/data
+    command: ["python", "-m", "bot.main"]
+    environment:
+      - DB_PATH=/data/app.db
+
+volumes:
+  bot_data:
+
+
